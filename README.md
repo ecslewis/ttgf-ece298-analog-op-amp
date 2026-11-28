@@ -5,7 +5,7 @@
 **Authors:** Qasim Ebsim & Ella Lewis · **Course:** ECE298A  
 **Process:** GlobalFoundries 180 nm 3.3 V CMOS (`gf180mcuD`, `M1–M4` only) · **Tile:** TinyTapeout `1 × 2` Analog (`346.64 µm × 325.36 µm`)
 
-A low-power (`0.247 mW`), `102 dB` **single-stage telescopic cascode op-amp** (`amp_stg_1`) with an **all-MOS self-biased cascode network** (`amp_bias`), common-centroid interleaved input pair, and `17.3 pF` of on-chip power decoupling—verified across full-chip RC-PEX, PVT corners, and 100-run Monte Carlo mismatch.
+A low-power (`0.247 mW`), `102 dB` **single-stage telescopic cascode op-amp** (`amp_stg_1`) with an **all-MOS self-biased cascode network** (`amp_bias`), common-centroid interleaved input pair, and `17.5 pF` of on-chip power decoupling—verified across full-chip RC-PEX, PVT corners, and 100-run Monte Carlo mismatch.
 
 - [TinyTapeout Datasheet & Bench Test Guide](docs/info.md) · [TinyTapeout Analog Spec](https://tinytapeout.com/specs/analog/)
 
@@ -16,7 +16,7 @@ A low-power (`0.247 mW`), `102 dB` **single-stage telescopic cascode op-amp** (`
 - **Naturally Stable on TinyTapeout Pads:** Uses off-chip analog mux + pad + probe capacitance (`2–15 pF`) as its dominant pole—phase margin *improves* from **`70.3°` (`2 pF`) to `87.4°` (`15 pF`)** with `0.08%` step overshoot and zero internal compensation cap.
 - **`102 dB` Gain in One Stage (`74.8 µA` Total):** Long-channel (`L = 2.0 µm`) NMOS/PMOS cascodes achieve `102.07 dB` unloaded gain in `0.247 mW` (`44.8 µA` core + `30 µA` reference).
 - **Resistorless Self-Biasing (`amp_bias`):** A single external `30 µA` current into `ua[3]` generates `vbias_1` and `vbias_2` via a deep-triode `1 µm / 9 µm` headroom shifter that tracks cascode saturation across PVT.
-- **Common-Centroid Core & Zero-`Metal5` Unified Power Grid:** `10`-finger `D - P - N N - P P - N N - P - D` input array (`σ_Vos = 1.07 mV`, systematic `< 43 µV`) paired with a uniform `21.5 × 21.5 µm` (`26.0 µm` pitch) `M4`/`M3` power mesh (`4.70 pF`) + `3×` 3.3 V NMOS decaps (`12.07 pF`) + `M1–M4` MOM decap (`0.52 pF`).
+- **Common-Centroid Core & Zero-`Metal5` Unified Power Grid:** `10`-finger `D - P - N N - P P - N N - P - D` input array (`σ_Vos = 1.07 mV`, systematic `< 43 µV`) paired with a uniform `21.5 × 21.5 µm` (`26.0 µm` pitch, `8.0 µm` ties) `M4`/`M3` power mesh (`4.91 pF`) + `3×` 3.3 V NMOS decaps (`12.07 pF`) + `M1–M4` MOM decap (`0.52 pF`).
 
 ---
 
@@ -27,7 +27,7 @@ A low-power (`0.247 mW`), `102 dB` **single-stage telescopic cascode op-amp** (`
 | **DC Open-Loop Gain ($A_0$)** | `102.43 dB` | **`102.07 dB`** | Unloaded (`RL = open`) |
 | **Unity-Gain Bandwidth ($\text{GBW}$)** | `17.30 MHz` | **`16.86 MHz`** | `2.36 MHz` at `CL = 15 pF` |
 | **Phase Margin ($\text{PM}$)** | `72.35°` | **`70.31°`** | `87.3°` at `15 pF` (critically damped) |
-| **CMRR / PSRR+ @ DC** | `107.5 / 104.2 dB` | **`107.1 / 104.0 dB`** | Common-centroid input + `17.3 pF` decap |
+| **CMRR / PSRR+ @ DC** | `107.5 / 104.2 dB` | **`107.1 / 104.0 dB`** | Common-centroid input + `17.5 pF` decap |
 | **Input Offset ($V_{os}$, 100-Run MC)** | — | **`+0.18 mV` (`σ = 1.07 mV`)** | `±3σ = ±3.21 mV`; systematic `< 43 µV` over PVT |
 | **Small-Signal `1%` Settle (`50 mV`)** | — | **`28.65 ns` (`0.08%` OS)** | `1.20 V → 1.25 V` unity-gain step |
 | **Large-Signal Slew Rate (R / F)** | — | **`11.87 / 10.77 V/µs`** | `0.90 V → 1.25 V` step (`CL = 2 pF`) |

@@ -490,7 +490,7 @@ MACRO tt_um_ece298_analog_op_amp
       LAYER Metal1 ;
         RECT 131.000 40.250 318.560 184.500 ;
       LAYER Metal2 ;
-        RECT 126.200 15.600 318.560 291.650 ;
+        RECT 126.200 15.600 318.560 281.250 ;
       LAYER Metal3 ;
         RECT 4.500 2.200 341.500 318.500 ;
       LAYER Metal4 ;
