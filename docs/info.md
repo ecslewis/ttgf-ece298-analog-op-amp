@@ -13,7 +13,7 @@ A **single-stage, `102 dB` telescopic cascode operational amplifier** (`amp_stg_
 - **Load-Compensated Stability for TinyTapeout Pads:** Rather than fighting TinyTapeout's off-chip analog mux, ESD pad, and scope probe capacitance (`10–15 pF`), the single-stage telescopic cascode uses `CL` as its dominant pole. Adding probe capacitance *improves* phase margin from **`70.3°` (`2 pF`) to `87.4°` (`15 pF`)** with zero ringing.
 - **Resistorless Cascode Headroom Biasing (`amp_bias`):** A single `30 µA` reference into `ua[3]` drives a `4:1` mirror and a deep-triode long-channel FET (`1 µm / 9 µm`) under a diode-connected NMOS to track cascode saturation headroom across PVT without on-chip resistors.
 - **Common-Centroid Matching (`σ_Vos = 1.07 mV`):** The `10`-finger input pair is interleaved **`D - P - N N - P P - N N - P - D`** with `VSS`-tied edge dummies and mirror-symmetric core routing (`axis x = 62.93 µm`), yielding `< 43 µV` systematic offset across PVT and `+0.18 mV` mean (`σ = 1.07 mV`) over 100 Monte Carlo runs.
-- **Zero-`Metal5` Slotted Power Planes + `17.6 pF` Decoupling:** Unified slotted `M4` (`VDPWR`) over `M3` (`VGND`) planes (`5.0 pF`) backed by `3×` thick-oxide 3.3 V NMOS decaps (`12.07 pF`) and an `M1–M4` MOM decap (`0.52 pF`).
+- **Zero-`Metal5` Unified Slotted Power Grid + `17.3 pF` Decoupling:** Constant `21.5 × 21.5 µm` (`26.0 µm` square pitch) `M4` (`VDPWR`) over `M3` (`VGND`) tile mesh with centered `4.0 µm` ties and per-row spine feeders (`4.70 pF`), backed by `3×` thick-oxide 3.3 V NMOS decaps (`12.07 pF`) and an `M1–M4` MOM decap (`0.52 pF`).
 
 ![Top-Level Block Schematic](images/sch_amp_single_stage.png)
 
