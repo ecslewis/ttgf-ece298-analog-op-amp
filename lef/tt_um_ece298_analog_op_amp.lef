@@ -235,7 +235,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 83.570 324.360 83.870 325.360 ;
+        RECT 83.420 318.140 84.020 325.360 ;
     END
   END uio_oe[0]
   PIN uio_oe[1]
@@ -245,7 +245,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 76.290 324.360 76.590 325.360 ;
+        RECT 76.140 318.140 76.740 325.360 ;
     END
   END uio_oe[1]
   PIN uio_oe[2]
@@ -255,7 +255,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 69.010 324.360 69.310 325.360 ;
+        RECT 68.860 318.140 69.460 325.360 ;
     END
   END uio_oe[2]
   PIN uio_oe[3]
@@ -265,7 +265,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 61.730 324.360 62.030 325.360 ;
+        RECT 61.580 318.140 62.180 325.360 ;
     END
   END uio_oe[3]
   PIN uio_oe[4]
@@ -275,7 +275,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 54.450 324.360 54.750 325.360 ;
+        RECT 54.300 318.140 54.900 325.360 ;
     END
   END uio_oe[4]
   PIN uio_oe[5]
@@ -285,7 +285,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 47.170 324.360 47.470 325.360 ;
+        RECT 47.020 318.140 47.620 325.360 ;
     END
   END uio_oe[5]
   PIN uio_oe[6]
@@ -295,7 +295,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 39.890 324.360 40.190 325.360 ;
+        RECT 39.740 318.140 40.340 325.360 ;
     END
   END uio_oe[6]
   PIN uio_oe[7]
@@ -305,7 +305,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 32.610 324.360 32.910 325.360 ;
+        RECT 32.460 318.140 33.060 325.360 ;
     END
   END uio_oe[7]
   PIN uio_out[0]
@@ -315,7 +315,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 141.810 324.360 142.110 325.360 ;
+        RECT 141.660 318.140 142.260 325.360 ;
     END
   END uio_out[0]
   PIN uio_out[1]
@@ -325,7 +325,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 134.530 324.360 134.830 325.360 ;
+        RECT 134.380 318.140 134.980 325.360 ;
     END
   END uio_out[1]
   PIN uio_out[2]
@@ -335,7 +335,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 127.250 324.360 127.550 325.360 ;
+        RECT 127.100 318.140 127.700 325.360 ;
     END
   END uio_out[2]
   PIN uio_out[3]
@@ -345,7 +345,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 119.970 324.360 120.270 325.360 ;
+        RECT 119.820 318.140 120.420 325.360 ;
     END
   END uio_out[3]
   PIN uio_out[4]
@@ -355,7 +355,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 112.690 324.360 112.990 325.360 ;
+        RECT 112.540 318.140 113.140 325.360 ;
     END
   END uio_out[4]
   PIN uio_out[5]
@@ -365,7 +365,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 105.410 324.360 105.710 325.360 ;
+        RECT 105.260 318.140 105.860 325.360 ;
     END
   END uio_out[5]
   PIN uio_out[6]
@@ -375,7 +375,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 98.130 324.360 98.430 325.360 ;
+        RECT 97.980 318.140 98.580 325.360 ;
     END
   END uio_out[6]
   PIN uio_out[7]
@@ -385,7 +385,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 90.850 324.360 91.150 325.360 ;
+        RECT 90.700 318.140 91.300 325.360 ;
     END
   END uio_out[7]
   PIN uo_out[0]
@@ -395,7 +395,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 200.050 324.360 200.350 325.360 ;
+        RECT 199.900 318.140 200.500 325.360 ;
     END
   END uo_out[0]
   PIN uo_out[1]
@@ -405,7 +405,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 192.770 324.360 193.070 325.360 ;
+        RECT 192.620 318.140 193.220 325.360 ;
     END
   END uo_out[1]
   PIN uo_out[2]
@@ -415,7 +415,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 185.490 324.360 185.790 325.360 ;
+        RECT 185.340 318.140 185.940 325.360 ;
     END
   END uo_out[2]
   PIN uo_out[3]
@@ -425,7 +425,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 178.210 324.360 178.510 325.360 ;
+        RECT 178.060 318.140 178.660 325.360 ;
     END
   END uo_out[3]
   PIN uo_out[4]
@@ -435,7 +435,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 170.930 324.360 171.230 325.360 ;
+        RECT 170.780 318.140 171.380 325.360 ;
     END
   END uo_out[4]
   PIN uo_out[5]
@@ -445,7 +445,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 163.650 324.360 163.950 325.360 ;
+        RECT 163.500 318.140 164.100 325.360 ;
     END
   END uo_out[5]
   PIN uo_out[6]
@@ -455,7 +455,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 156.370 324.360 156.670 325.360 ;
+        RECT 156.220 318.140 156.820 325.360 ;
     END
   END uo_out[6]
   PIN uo_out[7]
@@ -465,7 +465,7 @@ MACRO tt_um_ece298_analog_op_amp
     ANTENNADIFFAREA 842.849182 ;
     PORT
       LAYER Metal4 ;
-        RECT 149.090 324.360 149.390 325.360 ;
+        RECT 148.940 318.140 149.540 325.360 ;
     END
   END uo_out[7]
   PIN VGND
@@ -481,7 +481,7 @@ MACRO tt_um_ece298_analog_op_amp
     USE POWER ;
     PORT
       LAYER Metal4 ;
-        RECT 203.080 5.000 205.080 320.360 ;
+        RECT 203.080 5.000 203.400 320.360 ;
     END
   END VDPWR
   OBS
@@ -490,58 +490,37 @@ MACRO tt_um_ece298_analog_op_amp
       LAYER Metal1 ;
         RECT 131.000 40.250 318.560 184.500 ;
       LAYER Metal2 ;
-        RECT 126.200 15.600 318.560 281.250 ;
+        RECT 125.600 15.600 318.560 281.250 ;
       LAYER Metal3 ;
-        RECT 4.500 2.200 341.500 318.500 ;
+        RECT 4.500 1.500 341.500 318.500 ;
       LAYER Metal4 ;
-        RECT 4.500 324.060 32.310 325.360 ;
-        RECT 33.210 324.060 39.590 325.360 ;
-        RECT 40.490 324.060 46.870 325.360 ;
-        RECT 47.770 324.060 54.150 325.360 ;
-        RECT 55.050 324.060 61.430 325.360 ;
-        RECT 62.330 324.060 68.710 325.360 ;
-        RECT 69.610 324.060 75.990 325.360 ;
-        RECT 76.890 324.060 83.270 325.360 ;
-        RECT 84.170 324.060 90.550 325.360 ;
-        RECT 91.450 324.060 97.830 325.360 ;
-        RECT 98.730 324.060 105.110 325.360 ;
-        RECT 106.010 324.060 112.390 325.360 ;
-        RECT 113.290 324.060 119.670 325.360 ;
-        RECT 120.570 324.060 126.950 325.360 ;
-        RECT 127.850 324.060 134.230 325.360 ;
-        RECT 135.130 324.060 141.510 325.360 ;
-        RECT 142.410 324.060 148.790 325.360 ;
-        RECT 149.690 324.060 156.070 325.360 ;
-        RECT 156.970 324.060 163.350 325.360 ;
-        RECT 164.250 324.060 170.630 325.360 ;
-        RECT 171.530 324.060 177.910 325.360 ;
-        RECT 178.810 324.060 185.190 325.360 ;
-        RECT 186.090 324.060 192.470 325.360 ;
-        RECT 193.370 324.060 199.750 325.360 ;
-        RECT 200.650 324.060 207.030 325.360 ;
-        RECT 207.930 324.060 214.310 325.360 ;
-        RECT 215.210 324.060 221.590 325.360 ;
-        RECT 222.490 324.060 228.870 325.360 ;
-        RECT 229.770 324.060 236.150 325.360 ;
-        RECT 237.050 324.060 243.430 325.360 ;
-        RECT 244.330 324.060 250.710 325.360 ;
-        RECT 251.610 324.060 257.990 325.360 ;
-        RECT 258.890 324.060 265.270 325.360 ;
-        RECT 266.170 324.060 272.550 325.360 ;
-        RECT 273.450 324.060 279.830 325.360 ;
-        RECT 280.730 324.060 287.110 325.360 ;
-        RECT 288.010 324.060 294.390 325.360 ;
-        RECT 295.290 324.060 301.670 325.360 ;
-        RECT 302.570 324.060 308.950 325.360 ;
-        RECT 309.850 324.060 316.230 325.360 ;
-        RECT 317.130 324.060 323.510 325.360 ;
-        RECT 324.410 324.060 330.790 325.360 ;
-        RECT 331.690 324.060 338.070 325.360 ;
-        RECT 338.970 324.060 341.500 325.360 ;
-        RECT 4.500 320.660 341.500 324.060 ;
-        RECT 4.500 4.700 198.480 320.660 ;
-        RECT 201.080 4.700 202.780 320.660 ;
-        RECT 205.380 4.700 341.500 320.660 ;
+        RECT 4.500 317.840 32.160 320.360 ;
+        RECT 33.360 317.840 39.440 320.360 ;
+        RECT 40.640 317.840 46.720 320.360 ;
+        RECT 47.920 317.840 54.000 320.360 ;
+        RECT 55.200 317.840 61.280 320.360 ;
+        RECT 62.480 317.840 68.560 320.360 ;
+        RECT 69.760 317.840 75.840 320.360 ;
+        RECT 77.040 317.840 83.120 320.360 ;
+        RECT 84.320 317.840 90.400 320.360 ;
+        RECT 91.600 317.840 97.680 320.360 ;
+        RECT 98.880 317.840 104.960 320.360 ;
+        RECT 106.160 317.840 112.240 320.360 ;
+        RECT 113.440 317.840 119.520 320.360 ;
+        RECT 120.720 317.840 126.800 320.360 ;
+        RECT 128.000 317.840 134.080 320.360 ;
+        RECT 135.280 317.840 141.360 320.360 ;
+        RECT 142.560 317.840 148.640 320.360 ;
+        RECT 149.840 317.840 155.920 320.360 ;
+        RECT 157.120 317.840 163.200 320.360 ;
+        RECT 164.400 317.840 170.480 320.360 ;
+        RECT 171.680 317.840 177.760 320.360 ;
+        RECT 178.960 317.840 185.040 320.360 ;
+        RECT 186.240 317.840 192.320 320.360 ;
+        RECT 193.520 317.840 198.480 320.360 ;
+        RECT 4.500 4.700 198.480 317.840 ;
+        RECT 201.080 4.700 202.780 320.360 ;
+        RECT 203.700 4.700 341.500 320.360 ;
         RECT 4.500 1.300 341.500 4.700 ;
         RECT 4.500 1.000 19.760 1.300 ;
         RECT 23.360 1.000 63.440 1.300 ;
