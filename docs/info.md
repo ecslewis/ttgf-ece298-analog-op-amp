@@ -40,13 +40,13 @@ This project implements a single-stage **telescopic cascode operational amplifie
 | :--- | :---: | :--- |
 | **Technology** | GF180MCU 3.3 V CMOS | `gf180mcuD` (`M1–M4` used) |
 | **Supply Voltage ($V_{DD}$)** | $3.3\text{ V}$ | Nominal `VDPWR` supply |
-| **Open-Loop DC Gain ($A_0$)** | **$102.06\text{ dB}$** | Ideal: $102.43\text{ dB}$ |
-| **Unity-Gain Bandwidth ($\text{GBW}$)** | **$16.93\text{ MHz}$** | $C_L = 2\text{ pF}$ |
-| **Phase Margin ($\text{PM}$)** | **$70.59^\circ$** | Critically damped (`0.08%` overshoot) |
-| **CMRR / PSRR+ @ DC** | **$107.5\text{ dB}$ / $104.2\text{ dB}$** | — |
-| **Input Offset ($V_{os}$, 100-Run MC)** | **$+0.18\text{ mV}$ ($\sigma = 1.07\text{ mV}$)** | $\pm 3\sigma = \pm 3.21\text{ mV}$ |
-| **Slew Rate (Rise / Fall)** | **$11.87\text{ / }10.77\text{ V/}\mu\text{s}$** | $0.90\text{ V} \to 1.25\text{ V}$ large-signal step |
-| **Quiescent Current / Power** | **$149.68\,\mu\text{A}$ / $0.494\text{ mW}$** | $I_{ref} = 30\,\mu\text{A}$ |
+| **Open-Loop DC Gain ($A_0$)** | **$102.07\text{ dB}$** | Ideal: $102.43\text{ dB}$; Full-chip RC-PEX: $102.07\text{ dB}$ |
+| **Unity-Gain Bandwidth ($\text{GBW}$)** | **$16.86\text{ MHz}$** | $C_L = 2\text{ pF}$ ($2.36\text{ MHz}$ at $C_L = 15\text{ pF}$) |
+| **Phase Margin ($\text{PM}$)** | **$70.31^\circ$** | $C_L = 2\text{ pF}$ ($87.3^\circ$ at $C_L = 15\text{ pF}$, critically damped) |
+| **CMRR / PSRR+ @ DC** | **$107.1\text{ dB}$ / $104.0\text{ dB}$** | Post-layout PEX |
+| **Input Offset ($V_{os}$, 100-Run MC)** | **$+0.18\text{ mV}$ ($\sigma = 1.07\text{ mV}$)** | $\pm 3\sigma = \pm 3.21\text{ mV}$ (systematic $< 43\,\mu\text{V}$ over PVT) |
+| **Slew Rate (Rise / Fall)** | **$11.87\text{ / }10.77\text{ V/}\mu\text{s}$** | $0.90\text{ V} \to 1.25\text{ V}$ step at $C_L = 2\text{ pF}$ |
+| **Quiescent Current / Power** | **$74.84\,\mu\text{A}$ / $0.247\text{ mW}$** | $44.84\,\mu\text{A}$ core `VDPWR` + $30\,\mu\text{A}$ `vbias_in` |
 | **Layout Footprint** | $1 \times 2\text{ Tile}$ | TinyTapeout analog macro ($346.64 \times 325.36\,\mu\text{m}$) |
 
 ---
@@ -70,23 +70,24 @@ This project implements a single-stage **telescopic cascode operational amplifie
 
 ### 1. Power Supply and Biasing Setup
 1. Connect `VGND` to clean bench ground ($0\text{ V}$) and `VDPWR` to a low-noise $3.3\text{ V}$ power supply.
-2. Source $30\,\mu\text{A}$ into `ua[3]` (`vbias_in`) using a precision current source (or an external $\approx 84.5\text{ k}\Omega$ $0.1\%$ resistor from `VDPWR` to `ua[3]`).
+2. Source $30\,\mu\text{A}$ into `ua[3]` (`vbias_in`) using a precision current source, or connect an external $\approx 84.5\text{ k}\Omega$ ($1\%$) resistor from `VDPWR` ($3.3\text{ V}$) to `ua[3]`.
+   - *Headroom / Slow-Corner Tuning Tip*: Using an $82\text{ k}\Omega$ fixed resistor in series with a $50\text{ k}\Omega$ multi-turn trimpot (or a fixed $110\text{ k}\Omega$ resistor for $I_{ref} \approx 23\,\mu\text{A}$) expands cascode saturation margin and maintains $>100\text{ dB}$ DC gain even down to $V_{DD} = 3.0\text{ V}$ at $125^\circ\text{C}$.
 
 ### 2. Unity-Gain Buffer Test (Functional Verification)
 1. Tie `ua[2]` (`vout`) externally to `ua[1]` (`vin_n`) for unity-gain feedback.
-2. Sweep `ua[0]` (`vin_p`) around $1.0\text{ V}$ to $1.5\text{ V}$ and verify linear tracking within $\pm 5\text{ mV}$.
-3. Apply a $50\text{ mV}$ step centered at $1.2\text{ V}$ DC on `vin_p` and observe `vout` with a low-capacitance active/10× probe to verify fast settling ($\approx 28.7\text{ ns}$ at $2\text{ pF}$) without ringing.
+2. Sweep `ua[0]` (`vin_p`) around $1.0\text{ V}$ to $1.5\text{ V}$ and verify linear $1{:}1$ DC tracking within $\pm 5\text{ mV}$.
+3. Apply a $50\text{ mV}$ step centered at $1.2\text{ V}$ DC on `vin_p` and observe `vout` with an active probe or $10\times$ ($10\text{ M}\Omega$) passive scope probe. Because the single-stage cascode is load-compensated, additional off-chip probe + TinyTapeout mux capacitance ($\approx 12\text{--}15\text{ pF}$) increases phase margin to $>87^\circ$ (zero ringing) while scaling $\text{GBW}$ proportionally ($\approx 2.4\text{ MHz}$ at $15\text{ pF}$).
 
-### 3. Open-Loop AC & Closed-Loop Gain Characterization
-1. Configure a closed-loop inverting or non-inverting amplifier using external precision resistors (e.g., $R_1 = 10\text{ k}\Omega$, $R_2 = 100\text{ k}\Omega$ for $A_v = 10$).
-2. Measure the $-3\text{ dB}$ closed-loop bandwidth and confirm gain-bandwidth product ($\text{GBW} \approx 16.9\text{ MHz}$ at $2\text{ pF}$ load).
+### 3. Closed-Loop Gain Characterization (High-Impedance Output Note)
+1. Because this is an unbuffered single-stage telescopic cascode ($I_{out,max} = \pm 15\,\mu\text{A}$, $R_{out} \approx 8.5\text{ M}\Omega$), low-value resistive loads ($<1\text{ M}\Omega$) will load the output node and reduce open-loop gain.
+2. To characterize closed-loop inverting or non-inverting gain ($e.g., A_v = 10$), either buffer `ua[2]` (`vout`) externally with a FET-input unity-gain op-amp ($e.g.$, OPA140 / LMC6001, $I_B < 10\text{ pA}$) before driving standard feedback resistors ($R_1 = 10\text{ k}\Omega, R_2 = 100\text{ k}\Omega$), or use high-impedance feedback resistors ($R_1 = 1\text{ M}\Omega, R_2 = 10\text{ M}\Omega$) centered around the $1.2\text{ V}$ reference.
 
 ---
 
 ## External hardware
 
 1. **Power Supply**: Low-noise $3.3\text{ V}$ DC bench supply.
-2. **Current Reference**: Precision DC current source set to $30\,\mu\text{A}$ (or $84.5\text{ k}\Omega$, $0.1\%$ metal-film resistor tied to $V_{DD}$).
+2. **Current Reference**: Precision $30\,\mu\text{A}$ DC current source, or $84.5\text{ k}\Omega$ resistor ($110\text{ k}\Omega$ for maximum low-$V_{DD}$ headroom) tied to `VDPWR`.
 3. **Signal Generator**: Arbitrary waveform generator supporting a $1.2\text{ V}_{DC}$ common-mode offset.
-4. **Oscilloscope**: $>100\text{ MHz}$ scope with low-capacitance high-impedance probes ($\le 10\text{ pF}$).
+4. **Oscilloscope / Buffer**: $>100\text{ MHz}$ scope with active or $10\times$ ($10\text{ M}\Omega$, $\le 10\text{ pF}$) probes, plus an optional external FET-input op-amp buffer for driving resistive loads.
 5. **Breakout Board**: Standard TinyTapeout analog carrier board wired to `ua[0..3]`.

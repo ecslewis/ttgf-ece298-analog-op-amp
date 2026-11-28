@@ -68,9 +68,8 @@ N 780 -110 810 -110 {lab=VSS}
 N 770 -110 810 -110 {lab=VSS}
 N 600 -110 780 -110 {lab=VSS}
 N 600 -120 600 -110 {lab=VSS}
-N 600 -120 600 -110 {lab=VSS}
-N 770 -220 770 -170 {lab=#net6}
-N 690 -220 770 -220 {lab=#net6}
+C {lab_pin.sym} 520 -345 0 1 {name=l2 sig_type=std_logic lab=vp_d}
+C {lab_pin.sym} 770 -170 1 0 {name=l3 sig_type=std_logic lab=vp_d}
 C {title.sym} 160 -30 0 0 {name=l1 author="Qasim Ebsim & Ella Lewis"}
 C {gf180mcu_fd_pr/pfet_03v3.sym} 540 -500 0 1 {name=M2
 L=2.0u

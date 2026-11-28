@@ -11,3 +11,9 @@ test/results.xml
 test/gate_level_netlist.v
 mag/*.ext
 mag/*.spice
+mag/*.sim
+mag/*.nodes
+mag/comp*.out
+mag/tran_out*.txt
+mag/test_write.txt
+sim_output/

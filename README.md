@@ -16,15 +16,15 @@ A high-gain, single-stage **telescopic cascode operational amplifier** (`amp_stg
 
 | Metric | Ideal Schematic | Layout PEX Extracted | Notes |
 | :--- | :---: | :---: | :--- |
-| **DC Open-Loop Gain ($A_0$)** | `102.43 dB` | **`102.06 dB`** | Single-stage cascode architecture |
-| **Unity-Gain Bandwidth ($\text{GBW}$)** | `17.30 MHz` | **`16.93 MHz`** | Dominant-pole compensated by load |
-| **Phase Margin ($\text{PM}$)** | `72.35°` | **`70.59°`** | Unconditionally stable in unity-gain |
-| **CMRR @ DC** | `107.5 dB` | **`107.5 dB`** | Differential tail + common-centroid input |
-| **PSRR+ @ DC** | `104.2 dB` | **`104.2 dB`** | Self-biased cascodes + `17.3 pF` decap |
-| **Input Offset ($V_{os}$, 100 MC Runs)** | — | **`+0.18 mV` mean (`σ = 1.07 mV`)** | `±3σ = ±3.21 mV` across mismatch trials |
+| **DC Open-Loop Gain ($A_0$)** | `102.43 dB` | **`102.07 dB`** | Full-chip RC-PEX (`102.06 dB` core C-PEX) |
+| **Unity-Gain Bandwidth ($\text{GBW}$)** | `17.30 MHz` | **`16.86 MHz`** | Dominant-pole compensated (`CL = 2 pF`) |
+| **Phase Margin ($\text{PM}$)** | `72.35°` | **`70.31°`** | Unconditionally stable (`87.3°` at `15 pF`) |
+| **CMRR @ DC** | `107.5 dB` | **`107.1 dB`** | Differential tail + common-centroid input |
+| **PSRR+ @ DC** | `104.2 dB` | **`104.0 dB`** | Self-biased cascodes + `17.3 pF` decap |
+| **Input Offset ($V_{os}$, 100 MC Runs)** | — | **`+0.18 mV` mean (`σ = 1.07 mV`)** | `±3σ = ±3.21 mV` (systematic `< 43 µV` over PVT) |
 | **Small-Signal Rise / Fall / 1% Settle** | — | **`14.16 ns` / `14.09 ns` / `28.65 ns`** | `1.20 V → 1.25 V` step, `0.08%` overshoot |
 | **Large-Signal Slew Rate** | — | **`11.87 / 10.77 V/µs`** | `0.90 V → 1.25 V` step (`CL = 2 pF`) |
-| **Quiescent Supply Current / Power** | `149.68 µA` (`0.494 mW`) | **`149.68 µA` (`0.494 mW`)** | `Iref = 30 µA` external reference |
+| **Quiescent Supply Current / Power** | `74.81 µA` (`0.247 mW`) | **`74.84 µA` (`0.247 mW`)** | `44.84 µA` core `VDPWR` + `30 µA` `Iref` |
 
 ---
 
@@ -114,7 +114,7 @@ The macro (`amp_single_stage`) splits into a biasing sub-block (`amp_bias`) and 
 | :--- | :--- |
 | **Magic DRC (`gf180mcuD`)** | **0 errors** across `amp_bias`, `amp_stg_1`, `amp_single_stage`, and full macro |
 | **KLayout Sign-Off DRC (`gf180mcu.drc`)** | **0 non-density violations** (`deep`, `offgrid=true`, `density=false`, `conn_drc=true`; only the 6 excluded global density rules `DCF.1b`, `PL.8`, `M1.4`, `M2.4`, `M5.4`, `MT.3` report on the standalone tile) |
-| **Netgen LVS** | **Circuits match uniquely** (`amp_bias` vs schematic `6/6` devices; `amp_single_stage` hierarchy verified; `0 VSUBS`, `0` rail shorts) |
+| **Netgen LVS** | **Circuits match uniquely** (`amp_bias` `6/6`, `amp_stg_1` `10/10`, `amp_single_stage` `2/2` hierarchy + top-level `tt_um_ece298_analog_op_amp` verified; `0` rail shorts) |
 
 ### 5.2 AC, CMRR, PSRR & Step Response (`run_pex_sim.py`)
 
