@@ -70,6 +70,9 @@ N 600 -110 780 -110 {lab=VSS}
 N 600 -120 600 -110 {lab=VSS}
 C {lab_pin.sym} 520 -345 0 1 {name=l2 sig_type=std_logic lab=vp_d}
 C {lab_pin.sym} 770 -170 1 0 {name=l3 sig_type=std_logic lab=vp_d}
+C {lab_pin.sym} 520 -550 0 1 {name=l4 sig_type=std_logic lab=p_mid_L}
+C {lab_pin.sym} 690 -550 0 0 {name=l5 sig_type=std_logic lab=p_mid_R}
+C {lab_pin.sym} 690 -330 0 0 {name=l6 sig_type=std_logic lab=vn_d}
 C {title.sym} 160 -30 0 0 {name=l1 author="Qasim Ebsim & Ella Lewis"}
 C {gf180mcu_fd_pr/pfet_03v3.sym} 540 -500 0 1 {name=M2
 L=2.0u
@@ -220,5 +223,87 @@ ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
 nrd="'0.18u / W'" nrs="'0.18u / W'"
 sa=0 sb=0 sd=0
 model=nfet_03v3
+spiceprefix=X
+}
+N 880 -140 910 -140 {lab=VSS}
+N 880 -140 880 -110 {lab=VSS}
+N 880 -110 950 -110 {lab=VSS}
+N 950 -140 950 -110 {lab=VSS}
+N 780 -110 880 -110 {lab=VSS}
+C {lab_pin.sym} 910 -170 1 0 {name=l7 sig_type=std_logic lab=vp_d}
+C {gf180mcu_fd_pr/nfet_03v3.sym} 930 -140 0 1 {name=MDNE
+L=2.0u
+W=4u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 1020 -140 1050 -140 {lab=VSS}
+N 1020 -140 1020 -80 {lab=VSS}
+N 1020 -80 1090 -80 {lab=VSS}
+N 1090 -140 1090 -80 {lab=VSS}
+N 950 -110 1020 -110 {lab=VSS}
+C {lab_pin.sym} 1050 -170 1 0 {name=l8 sig_type=std_logic lab=vp_d}
+C {lab_pin.sym} 1050 -110 3 0 {name=l9 sig_type=std_logic lab=vn_d}
+C {gf180mcu_fd_pr/nfet_03v3.sym} 1070 -140 0 1 {name=MDNC
+L=2.0u
+W=4u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=nfet_03v3
+spiceprefix=X
+}
+N 800 -640 930 -640 {lab=VDD}
+N 930 -640 930 -630 {lab=VDD}
+N 930 -600 960 -600 {lab=VDD}
+N 960 -640 960 -600 {lab=VDD}
+N 890 -640 890 -600 {lab=VDD}
+N 930 -640 960 -640 {lab=VDD}
+C {lab_pin.sym} 930 -570 3 0 {name=l10 sig_type=std_logic lab=p_mid_L}
+C {gf180mcu_fd_pr/pfet_03v3.sym} 910 -600 0 0 {name=MDP1
+L=2.0u
+W=7u
+nf=1
+m=4
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
+spiceprefix=X
+}
+N 960 -640 1100 -640 {lab=VDD}
+N 1030 -640 1030 -600 {lab=VDD}
+N 1070 -600 1100 -600 {lab=VDD}
+N 1100 -640 1100 -600 {lab=VDD}
+C {lab_pin.sym} 1070 -630 1 0 {name=l11 sig_type=std_logic lab=p_mid_R}
+C {lab_pin.sym} 1070 -570 3 0 {name=l12 sig_type=std_logic lab=p_mid_L}
+C {gf180mcu_fd_pr/pfet_03v3.sym} 1050 -600 0 0 {name=MDPC
+L=2.0u
+W=7u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
 spiceprefix=X
 }
