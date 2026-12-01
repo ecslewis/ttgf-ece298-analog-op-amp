@@ -1,0 +1,16 @@
+# Project xschemrc: loads GF180MCU PDK, adds project symbol paths, and auto-color-codes nets
+if {[info exists env(PDK_ROOT)] && [file exists "$env(PDK_ROOT)/gf180mcuD/libs.tech/xschem/xschemrc"]} {
+    source "$env(PDK_ROOT)/gf180mcuD/libs.tech/xschem/xschemrc"
+} elseif {[file exists "/foss/pdks/gf180mcuD/libs.tech/xschem/xschemrc"]} {
+    source "/foss/pdks/gf180mcuD/libs.tech/xschem/xschemrc"
+}
+
+set _proj_xschem_dir [file dirname [file normalize [info script]]]
+set _proj_root [file dirname $_proj_xschem_dir]
+set _proj_parent [file dirname $_proj_root]
+append XSCHEM_LIBRARY_PATH ":${_proj_xschem_dir}:${_proj_root}:${_proj_parent}"
+
+# Auto-apply net color-coding in the Xschem UI once schematic finishes loading
+if {[file exists "${_proj_xschem_dir}/color_nets.tcl"]} {
+    after 300 [list catch [list source "${_proj_xschem_dir}/color_nets.tcl"]]
+}
