@@ -10,12 +10,12 @@ N 690 -570 690 -530 {lab=#net2}
 N 520 -470 520 -410 {lab=#net3}
 N 690 -470 690 -410 {lab=vout}
 N 690 -350 690 -310 {lab=#net4}
-N 520 -350 520 -310 {lab=#net5}
-N 520 -250 520 -220 {lab=#net6}
-N 520 -220 600 -220 {lab=#net6}
-N 600 -220 690 -220 {lab=#net6}
-N 690 -250 690 -220 {lab=#net6}
-N 600 -220 600 -210 {lab=#net6}
+N 520 -350 520 -310 {lab=vp_d}
+N 520 -250 520 -220 {lab=#net5}
+N 520 -220 600 -220 {lab=#net5}
+N 600 -220 690 -220 {lab=#net5}
+N 690 -250 690 -220 {lab=#net5}
+N 600 -220 600 -210 {lab=#net5}
 N 600 -150 600 -120 {lab=VSS}
 N 520 -640 520 -630 {lab=VDD}
 N 520 -640 690 -640 {lab=VDD}
@@ -68,6 +68,14 @@ N 780 -110 810 -110 {lab=VSS}
 N 770 -110 810 -110 {lab=VSS}
 N 600 -110 780 -110 {lab=VSS}
 N 600 -120 600 -110 {lab=VSS}
+N 800 -640 880 -640 {lab=VDD}
+N 840 -640 840 -610 {lab=VDD}
+N 880 -640 880 -610 {lab=VDD}
+N 880 -580 880 -570 {lab=#net1}
+N 520 -570 650 -570 {lab=#net1}
+N 650 -570 650 -550 {lab=#net1}
+N 650 -550 880 -550 {lab=#net1}
+N 880 -570 880 -550 {lab=#net1}
 C {lab_pin.sym} 520 -345 0 1 {name=l2 sig_type=std_logic lab=vp_d}
 C {lab_pin.sym} 770 -170 1 0 {name=l3 sig_type=std_logic lab=vp_d}
 C {title.sym} 160 -30 0 0 {name=l1 author="Qasim Ebsim & Ella Lewis"}
@@ -220,5 +228,19 @@ ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
 nrd="'0.18u / W'" nrs="'0.18u / W'"
 sa=0 sb=0 sd=0
 model=nfet_03v3
+spiceprefix=X
+}
+C {gf180mcu_fd_pr/pfet_03v3.sym} 860 -610 0 0 {name=MD1
+L=2.0u
+W=7u
+nf=1
+m=2
+ad="'int((nf+1)/2) * W/nf * 0.18u'"
+pd="'2*int((nf+1)/2) * (W/nf + 0.18u)'"
+as="'int((nf+2)/2) * W/nf * 0.18u'"
+ps="'2*int((nf+2)/2) * (W/nf + 0.18u)'"
+nrd="'0.18u / W'" nrs="'0.18u / W'"
+sa=0 sb=0 sd=0
+model=pfet_03v3
 spiceprefix=X
 }
