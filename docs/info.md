@@ -49,13 +49,13 @@ On TinyTapeout, an analog output drives the on-chip analog mux, ESD pad, board t
 
 ![Ideal vs PEX Testbench Simulation Dashboard](images/testbench_dashboard.png)
 
+*Note on the ~50–150 MHz phase dip (Panel 2):* The non-monotonic dip/recovery near 70–120 MHz comes from an internal cascode pole-zero doublet, well past the **16.99 MHz** unity-gain crossover where open-loop gain is already **-15 dB to -28 dB** (below unity gain, giving **35.64 dB** gain margin and 0.23% step overshoot). Under TinyTapeout's expected 8–15 pF load (`GBW ≈ 2.4 MHz`), that region sits below -30 dB and has zero impact on closed-loop stability.
+
 ### Full-Chip Floorplan & Metal Stack
 
 ![Full-Chip 1×2 Layout Overview](images/layout_overview.png)
 
 ![GF180MCU Layer-by-Layer Decomposition](images/layer_stack_decomposition.png)
-
-![3D Isometric Core Metal Stack Cutaway (amp_stg_1)](images/layout_core_3d.png)
 
 ### Pinout & Electrical Limits
 
