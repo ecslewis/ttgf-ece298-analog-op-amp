@@ -2,7 +2,7 @@
 project:
   title:        "Telescopic Cascode Operational Amplifier"      # Project title
   author:       "Qasim Ebsim and Ella Lewis"      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  discord:      "qas_src"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Single-stage 102 dB telescopic cascode op-amp in GF180MCU 3.3V CMOS"      # One line description of what your project does
   language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)

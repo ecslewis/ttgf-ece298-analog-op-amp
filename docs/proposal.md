@@ -1,4 +1,6 @@
-# ECE298A: Design Proposal
+# ECE298A: Initial Design Proposal (Historical)
+
+> **Historical Note:** This document captures the initial September 2026 two-stage op-amp proposal. The final taped-out design pivoted to a `102 dB` single-stage telescopic cascode architecture with external bias input `ua[3]` (`vbias_in`) on `VDPWR` (`3.3 V`)—see [README.md](../README.md) and [info.md](info.md) for current architecture, pinout, and sign-off results.
 
 **Team Members:** Ella Lewis, Qasim Ebsim  
 **Date:** September 2026  
@@ -12,7 +14,7 @@ The purpose of this 2-stage amplifier is to explore the world of signal amplific
 We chose 2 stages to optimize gain and output swing. The first stage will focus on obtaining a high and stable gain, while the second stage will focus on adding to that gain and providing a high swing output. This is extremely challenging in a one-stage amplifier, hence the decision to utilize a two-stage architecture.
 
 ## **System Diagram**
-*(Insert System Diagram Here)*
+See [info.md](info.md) and [images/sch_amp_single_stage.png](images/sch_amp_single_stage.png) for the final implemented schematic and block diagram.
 
 ## **IO Pin Assignment Table (Tiny Tapeout Pins)**
 | TT Pin Name | Amplifier Pin | Description |

@@ -7,16 +7,26 @@ Course: ECE298A | Authors: Qasim Ebsim, Ella Lewis
 
 ## How it works
 
-This project implements a **single-stage, `102 dB` telescopic cascode operational amplifier** (`amp_stg_1`) paired with an **all-MOS, resistorless self-biased cascode generator** (`amp_bias`) in GlobalFoundries 180 nm 3.3 V CMOS (`gf180mcuD`, `M1–M4` only, zero `Metal5`).
-
-### Architecture & Design Highlights
-
-- **Load-Compensated Stability for TinyTapeout Pads:** Rather than fighting TinyTapeout’s off-chip analog mux, ESD pad, and scope probe capacitance (`10–15 pF`), the single-stage telescopic cascode uses the output load capacitance `CL` as its dominant pole. Adding probe capacitance *improves* phase margin from **`70.4°` (`2 pF`) to `87.4°` (`15 pF`)** with virtually zero ringing (`0.23%` overshoot).
-- **Resistorless Cascode Headroom Biasing (`amp_bias`):** A single external bias current into `ua[3]` (`30 µA` nominal, or a single external pull-up resistor to `VDPWR`) drives a `4:1` mirror (`XM1`/`XM3`), a PMOS cascode reference (`vbias_1`), and a diode-connected NMOS stacked over a deep-triode long-channel shifter (`XM7`, `1 µm / 9 µm`) to generate `vbias_2` with zero on-chip resistors.
-- **Full Common-Centroid Core & Mirror-Symmetric Routing (`amp_stg_1`):** All four matched transistor pairs—the differential input pair (`XM1`/`XM7`), NMOS cascodes (`XM4`/`XM5`), PMOS cascodes (`XM2`/`XM8`), and PMOS active load (`XM9`/`XM10`)—are implemented on solid common-centroid interdigitized FET rows with rail-tied edge/center dummy fingers (`XMD`, `XMDNE`, `XMDNC`, `XMDP1`, `XMDPC`) and `100%` mirror-symmetric `M3` routing about `x = 62.93 µm`. Over 100 Monte Carlo mismatch runs, input offset averages **`+0.08 mV` (`σ = 1.17 mV`)** with **`+7.1 µV`** systematic offset at TT.
-- **Zero-`Metal5` Unified Slotted Power Grid + `17.5 pF` On-Chip Decoupling:** Constant `21.5 × 21.5 µm` (`26.0 µm` pitch) `M4` (`VDPWR`) over `M3` (`VGND`) tile mesh with `8.0 µm` ties and alternating `8.0 µm` spine feeders (`4.91 pF`), backed by `3×` thick-oxide 3.3 V NMOS decaps (`12.07 pF`) and an `M1–M4` MOM decap (`0.52 pF`).
+This chip implements a **single-stage, `102 dB` telescopic cascode operational amplifier** (`amp_stg_1`) paired with a **resistorless, all-MOS self-biased cascode generator** (`amp_bias`) in GlobalFoundries 180 nm 3.3 V CMOS (`gf180mcuD`, `M1–M4` only). It runs on `74.84 µA` total (`0.247 mW`) and requires only a single external `30 µA` reference (or one external resistor).
 
 ![Top-Level Color-Coded Schematic](images/sch_amp_single_stage.png)
+
+### Why Single-Stage Instead of Two-Stage?
+
+On TinyTapeout, an analog output drives an off-chip analog mux, ESD bondpad, breadboard traces, and a `10×` scope probe—easily adding **`10–15 pF`** of worst-case load capacitance (`CL`).
+
+- **Two-Stage Miller Trap:** Heavy `CL` pulls the output non-dominant pole inward, eroding phase margin unless you burn extra output-stage current or enlarge an internal Miller capacitor (`Cc`).
+- **Single-Stage Advantage:** Achieving `102.07 dB` gain in a **single** telescopic cascode stage makes `CL` itself the dominant pole with zero internal `Cc`. Heavier worst-case loads *improve* stability—raising phase margin from **`70.37°` (`2 pF`) to `87.35°` (`15 pF`)** (`35.64 dB` gain margin, `0.23%` step overshoot at `2 pF`).
+
+![Single-Stage Telescopic vs. Two-Stage Miller Stability Across Load Capacitance](images/single_vs_two_stage_cl.png)
+
+### Bias & Physical Layout Highlights
+
+![Telescopic Cascode Core Schematic (amp_stg_1)](images/sch_amp_stg_1.png)
+
+- **Resistorless Self-Bias (`amp_bias`):** A single external bias into `ua[3]` drives a `4:1` mirror (`XM1`/`XM3` with a redundant multi-via `XM1` contact array), a PMOS cascode reference (`vbias_1`), and a deep-triode `1 µm / 9 µm` headroom shifter (`XM7`) for `vbias_2`—no on-chip resistors needed.
+- **Common-Centroid Core (`amp_stg_1`):** All four matched pairs (input pair, NMOS/PMOS cascodes, PMOS load) sit on solid interdigitized rows with rail-tied dummies, straight maximized `M1` guard walls, and `100%` mirror-symmetric `M3` routing (`+0.08 mV` 100-run MC mean offset, `σ = 1.17 mV`, `+7.1 µV` TT systematic).
+- **Zero-`Metal5` Power Grid & `17.5 pF` Decoupling:** A slotted `21.5 × 21.5 µm` `M4`/`M3` power mesh (`4.91 pF`) feeds `3×` 3.3 V NMOS decaps (`12.07 pF`) and an `M1–M4` MOM decap (`0.52 pF`) via aligned `via1–via3` arrays.
 
 ![Interdigitized Op-Amp Core Layout](images/layout_core.png)
 
@@ -26,20 +36,28 @@ This project implements a **single-stage, `102 dB` telescopic cascode operationa
 
 | Parameter | Post-Layout PEX | Notes |
 | :--- | :---: | :--- |
-| **Open-Loop DC Gain ($A_0$)** | **`102.07 dB`** | Full-chip RC-PEX unloaded (`126,800 V/V`) |
-| **Unity-Gain Bandwidth ($\text{GBW}$)** | **`16.99 MHz`** | `2.37 MHz` at `CL = 15 pF` (typical TT pad + probe) |
-| **Phase Margin ($\text{PM}$)** | **`70.37°`** | `87.35°` at `CL = 15 pF` (unconditionally stable) |
-| **Gain Margin ($\text{GM}$)** | **`35.64 dB`** | Full-chip RC-PEX |
+| **Open-Loop DC Gain (A<sub>0</sub>)** | **`102.07 dB`** | Full-chip RC-PEX unloaded (`126,800 V/V`; `102.07 dB` core RC-PEX) |
+| **Unity-Gain Bandwidth (GBW)** | **`16.99 MHz`** | `2.37 MHz` at `CL = 15 pF` (`17.10 MHz` core RC-PEX) |
+| **Phase Margin (PM)** | **`70.37°`** | `87.35°` at `CL = 15 pF` (`70.42°` core RC-PEX, unconditionally stable) |
+| **Gain Margin (GM)** | **`35.64 dB`** | Full-chip RC-PEX (`35.55 dB` core RC-PEX) |
 | **CMRR / PSRR+ @ DC** | **`107.1 dB` / `104.1 dB`** | Full-chip RC-PEX with `17.5 pF` on-chip decap |
-| **Input Offset ($V_{os}$, 100-Run MC)** | **`+0.08 mV` (`σ = 1.17 mV`)** | `±3σ = [-3.44, +3.60] mV`; `+7.1 µV` systematic (TT) |
+| **Input Offset (V<sub>os</sub>, 100-Run MC)** | **`+0.08 mV` (`σ = 1.17 mV`)** | `±3σ = [-3.44, +3.60] mV`; `+7.1 µV` systematic (TT) |
 | **Input Common-Mode Range (ICMR)** | **`0.26 – 2.35 V`** | Unity-gain `|err| ≤ 10 mV` (`Vcm = 1.2 V` recommended) |
 | **Output Swing (Unloaded, `100 MΩ`)** | **`0.47 – 3.06 V`** | `2.59 Vpp` (`|err| ≤ 10 mV`, inverting `Av = -1`) |
 | **Input-Referred Noise (`1 kHz` / `1 MHz`)** | **`110.5 / 14.1 nV/√Hz`** | `325.5 µVrms` integrated (`1 Hz – 100 MHz`) |
 | **Step Response (`50 mV` Unity)** | **`30.8 ns` (`1%` settle)** | `13.7 ns` rise, `0.23%` overshoot (`12.0 / 10.8 V/µs` slew) |
 | **Quiescent Current / Power** | **`74.84 µA` / `0.247 mW`** | `44.84 µA` core `VDPWR` + `30 µA` `vbias_in` |
-| **Sign-Off (DRC / LVS / Antenna)** | **`0` / Clean / `0`** | Magic DRC, KLayout Sign-Off, Netgen LVS, zero `Metal5` |
+| **Sign-Off (DRC / LVS / Antenna)** | **`0` / Clean / `0`** | Magic DRC, KLayout Sign-Off (`0` non-density/antenna), Netgen LVS, zero `Metal5` |
+
+![Ideal vs PEX Testbench Simulation Dashboard](images/testbench_dashboard.png)
+
+### Full-Chip Floorplan & Metal Stack
 
 ![Full-Chip 1x2 Layout Overview](images/layout_overview.png)
+
+![GF180MCU Layer-by-Layer Decomposition](images/layer_stack_decomposition.png)
+
+![3D Isometric Core Metal Stack Cutaway (amp_stg_1)](images/layout_core_3d.png)
 
 ---
 
@@ -54,13 +72,14 @@ This project implements a **single-stage, `102 dB` telescopic cascode operationa
 | `VDPWR` | Power | `VDD` | `3.3 V` analog supply (`3.0 – 3.6 V` range) |
 | `VGND` | Ground | `VSS` | `0 V` ground reference |
 
-*Unused analog pins (`ua[4:7]`) are unconnected; unused digital outputs (`uo_out`, `uio_out`, `uio_oe`) are tied internally to `VGND`.*
+*Unused analog pins (`ua[4:5]`, plus `ua[6:7]` outside the TinyTapeout `6`-pin analog mux) are unconnected; unused digital outputs (`uo_out`, `uio_out`, `uio_oe`) are tied internally to `VGND`.*
 
 ---
 
 ## How to test
 
-> **Important Note on TinyTapeout Analog Mux & High Output Impedance:** Because `ua[2]` is an unbuffered telescopic cascode node (`Iout,max = ±15 µA`), **do not connect a `1×` (`1 MΩ`) scope probe or low-value feedback resistors directly to `ua[2]`**—a `100 kΩ` load drops open-loop gain from `102 dB` to `26 dB`. Always probe with a `10×` (`10 MΩ`) or active FET probe, or buffer `ua[2]` externally with a precision FET-input op-amp (e.g., `OPA140` / `TL071`).
+> [!CAUTION]
+> **High Output Impedance on `ua[2]` (`Rout ≈ 570 MΩ`, `Iout,max ≈ ±15 µA`):** **Do not connect a `1×` (`1 MΩ`) scope probe or low-value feedback resistors directly to `ua[2]`**—a `100 kΩ` load drops open-loop gain from `102 dB` to `26 dB`. Always probe with a **`10×` (`10 MΩ`)** or active FET probe, or buffer `ua[2]` externally with a precision FET-input op-amp (e.g., `OPA140` / `TL071`).
 
 1. **Power & External Bias Setup:**
    - Apply `3.3 V` to `VDPWR` and `0 V` to `VGND` (select the project on the TinyTapeout demo board so the analog mux connects `ua[0..3]`).
